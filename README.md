@@ -4,16 +4,20 @@ This is a simple website project created for demonstration purposes. It includes
 
 ## Project Structure
 
-- `index.html`: The main HTML file.
-- `style.css`: The CSS file for styling.
-- `script.js`: The JavaScript file for interactivity.
+- `index.html`: The main landing page.
+- `about.html`: A detailed "About Us" page.
+- `style.css`: Shared CSS file for consistent styling.
+- `script.js`: Shared JavaScript file for functionality.
 - `README.md`: This file.
 
 ## Features
 
-- **Responsive Design**: Basic responsive layout.
-- **Interactivity**: Simple button click event.
-- **Clean Structure**: Well-organized code for easy understanding.
+- **Responsive Design**: Mobile-friendly layout using CSS Flexbox.
+- **Dark Mode**: Toggle between Light and Dark themes (preference saved in local storage).
+- **Navigation**: Smooth scrolling navigation menu.
+- **Contact Form**: Functional (simulated) contact form with basic validation.
+- **Modern UI**: Enhanced visual design with shadows, transitions, and better typography.
+- **Interactivity**: Dynamic feedback on button clicks and form submissions.
 
 ## How to Run
 
