@@ -1,0 +1,15 @@
+mistralai
+langgraph
+langchain-mistralai
+web3
+python-dotenv
+pydantic
+requests
+flask
+pandas
+numpy
+scikit-learn
+xgboost
+statsmodels
+fpdf2
+marked

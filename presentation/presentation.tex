@@ -1,0 +1,307 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning, calc}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+% Custom Colors matching the Dashboard
+\definecolor{wealthblue}{RGB}{56, 189, 248}
+\definecolor{wealthslate}{RGB}{30, 41, 59}
+
+\setbeamercolor{palette primary}{bg=wealthslate,fg=white}
+\setbeamercolor{palette secondary}{bg=wealthslate,fg=white}
+\setbeamercolor{palette tertiary}{bg=wealthblue,fg=white}
+\setbeamercolor{titlelike}{parent=palette tertiary}
+
+\tikzset{
+    wealthbox/.style={
+        rectangle, 
+        draw=wealthslate, 
+        fill=wealthblue!10, 
+        text width=6em, 
+        text centered, 
+        rounded corners, 
+        minimum height=3.5em,
+        font=\scriptsize
+    },
+    wealtharrow/.style={
+        draw, 
+        -latex', 
+        thick
+    },
+    wealthcloud/.style={
+        draw, 
+        ellipse, 
+        fill=wealthblue!20, 
+        minimum height=2em
+    }
+}
+
+\title[WealthOS: Autonomous DeFi]{WealthOS: The Self-Driving Decentralized Wealth Fund}
+\subtitle{Institutional-Grade AI Orchestration for Global On-Chain Assets}
+\author[AlaaEddine Hazili]{AlaaEddine Hazili}
+\institute[WealthOS]{Supervised by: Ms M.Ayache}
+\date{April 2026}
+
+\begin{document}
+
+% 1. Title Slide
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% 2. Outline
+\begin{frame}{Presentation Roadmap}
+  \tableofcontents
+\end{frame}
+
+\section{Introduction}
+% 3. The Problem
+\begin{frame}{The Current DeFi Landscape: High Entry Barriers}
+  Decentralized Finance (DeFi) offers high-yield opportunities compared to traditional banking, yet remains inaccessible to most investors.
+  \begin{itemize}
+    \item \textbf{Technical Complexity}: Interaction requires understanding wallets, gas, and individual protocol mechanics.
+    \item \textbf{Liquidation Risk}: Volatile markets can result in 100\% capital loss if "Health Factors" are not monitored 24/7.
+    \item \textbf{Manual Discovery}: Identifying the best risk-adjusted yield across thousands of protocols is inefficient for humans.
+  \end{itemize}
+\end{frame}
+
+% 4. The Solution
+\begin{frame}{The Solution: WealthOS}
+  WealthOS acts as an autonomous management layer that bridges the gap between complex protocols and goal-oriented investors.
+  \begin{itemize}
+    \item \textbf{Autonomous Fund}: Strategy execution is handled by specialized AI agents.
+    \item \textbf{Mathematical Rigor}: Decisions are backed by a consensus-based quantitative engine.
+    \item \textbf{On-Chain Safety}: Real-time auditing of risk parameters like slippage and health factors.
+  \end{itemize}
+\end{frame}
+
+\section{DeFi Fundamentals \& Glossary}
+% 5. What is a Blockchain?
+\begin{frame}{Glossary 1: What is a Blockchain?}
+  \begin{itemize}
+    \item \textbf{Decentralized Ledger}: A database that is shared and synchronized across multiple computers (nodes). No single entity (like a bank) controls it.
+    \item \textbf{Immutability}: Once information is recorded on the blockchain, it cannot be deleted or changed. This ensures "Ground Truth" for all financial transactions.
+    \item \textbf{Nodes}: Individual computers that run the blockchain software, verifying transactions and maintaining the network's integrity.
+  \end{itemize}
+\end{frame}
+
+% 6. What is a Wallet?
+\begin{frame}{Glossary 2: Wallets \& Digital Ownership}
+  \begin{itemize}
+    \item \textbf{Digital Wallet}: A software tool (like MetaMask) that allows you to interact with the blockchain. It doesn't "store" your coins; it stores the keys to access them.
+    \item \textbf{Public Key}: Similar to an IBAN or bank account number. You share this to receive funds.
+    \item \textbf{Private Key}: Similar to a digital signature or password. Whoever has this key has full control over the funds. WealthOS never asks for your private key.
+  \end{itemize}
+\end{frame}
+
+% 7. What are Gas Fees?
+\begin{frame}{Glossary 3: Gas Fees (The Network Fuel)}
+  \begin{itemize}
+    \item \textbf{Gas}: The "fuel" required to process a transaction on a blockchain. It pays for the computational energy used by nodes.
+    \item \textbf{Gwei}: The unit used to measure gas prices on Ethereum. 1 Gwei = 0.000000001 ETH.
+    \item \textbf{Dynamic Pricing}: When many people use the network at once, gas prices rise (like "Surge Pricing" in Uber). WealthOS monitors this to avoid expensive trades.
+  \end{itemize}
+\end{frame}
+
+% 8. What is a Smart Contract?
+\begin{frame}{Glossary 4: Smart Contracts (The "Law" of DeFi)}
+  \begin{itemize}
+    \item \textbf{Definition}: A self-executing piece of code that lives on the blockchain. It automatically performs an action (like sending money) when certain conditions are met.
+    \item \textbf{Trustless}: You don't need to "trust" a human; you only need to trust the code, which is open-source and verifiable by anyone.
+    \item \textbf{WealthOS Integration}: Our agents interact with these contracts to automate your wealth management strategy.
+  \end{itemize}
+\end{frame}
+
+% 9. What is a Stablecoin?
+\begin{frame}{Glossary 5: Stablecoins (The Bridge to USD)}
+  \begin{itemize}
+    \item \textbf{Stablecoin}: A digital asset designed to maintain a stable value, usually pegged 1:1 to the US Dollar (e.g., \textbf{USDC}, \textbf{USDT}).
+    \item \textbf{Purpose}: They provide the stability of traditional currency while keeping the speed and transparency of blockchain.
+    \item \textbf{Liquidity}: WealthOS often uses stablecoins as a "Safe Haven" during high market volatility.
+  \end{itemize}
+\end{frame}
+
+% 10. What is TVL?
+\begin{frame}{Glossary 6: TVL (Total Value Locked)}
+  \begin{itemize}
+    \item \textbf{Definition}: The total amount of money deposited in a specific DeFi protocol.
+    \item \textbf{Trust Metric}: A high TVL generally indicates that many people trust the protocol with their money.
+    \item \textbf{Liquidity Indicator}: Higher TVL usually means "Deeper Liquidity," which results in lower slippage for our trades.
+  \end{itemize}
+\end{frame}
+
+% 11. Protocol Deep Dive: Lido
+\begin{frame}{Protocol Deep Dive: Lido (Liquid Staking)}
+  \begin{itemize}
+    \item \textbf{Lido}: A protocol that allows you to participate in Ethereum's security (Staking) without locking up your assets.
+    \item \textbf{The Problem}: Normally, staking ETH requires locking it for a long time. You can't spend it or use it.
+    \item \textbf{The Solution (stETH)}: When you stake with Lido, you get \textbf{stETH} back. This "Liquid Token" represents your ETH plus its rewards. You can still trade it or use it as collateral while it earns interest.
+  \end{itemize}
+\end{frame}
+
+% 12. Protocol Deep Dive: Aave
+\begin{frame}{Protocol Deep Dive: Aave (Decentralized Lending)}
+  \begin{itemize}
+    \item \textbf{Aave}: A system that lets you lend and borrow money without a bank.
+    \item \textbf{Lending}: You deposit your coins into a "Pool" and earn interest from people who borrow them.
+    \item \textbf{Borrowing}: You can put up collateral (like ETH) to borrow another coin (like USDC). This is used for "Leverage" or for accessing cash without selling your assets.
+  \end{itemize}
+\end{frame}
+
+% 13. Protocol Deep Dive: Uniswap
+\begin{frame}{Protocol Deep Dive: Uniswap (The AMM Exchange)}
+  \begin{itemize}
+    \item \textbf{Uniswap}: A decentralized exchange that uses an \textbf{Automated Market Maker (AMM)} model.
+    \item \textbf{How it works}: Instead of a "Buy/Sell" order book, it uses mathematical formulas ($x \times y = k$) to determine prices based on the ratio of coins in a pool.
+    \item \textbf{Slippage Risk}: If the pool is small, a large trade will significantly change the price. WealthOS calculates this "Slippage" before every trade.
+  \end{itemize}
+\end{frame}
+
+\section{Quantitative Architecture}
+% 14. The Quant Engine
+\begin{frame}{The Quant Engine: The Analytical Core}
+  The Quant Engine serves as the foundational data processing layer for WealthOS.
+  \begin{enumerate}
+    \item \textbf{Data Ingestion}: Real-time fetching of price, volume, and TVL data.
+    \item \textbf{Indicator Pipeline}: Calculation of technical metrics (RSI, Moving Averages, Volatility).
+    \item \textbf{Risk-Adjusted Yield}: Every opportunity is scored based on the ratio of projected yield to historical volatility and liquidity risk.
+  \end{enumerate}
+\end{frame}
+
+% 15. Market Regime Detection
+\begin{frame}{Market Regime Detection: "Financial Weather"}
+  The engine identifies the current "Market Regime" to adjust strategy parameters:
+  \begin{itemize}
+    \item \textbf{Stable Growth}: Steady uptrend with low volatility. (Optimal for high-leverage lending).
+    \item \textbf{Volatile Bullish}: Strong uptrend but with large swings. (Optimal for liquidity provision fees).
+    \item \textbf{High Risk / Bearish}: High volatility with negative trends. (Triggers capital preservation modes).
+  \end{itemize}
+\end{frame}
+
+\section{Ensemble Time Series Forecasting}
+% 16. Ensemble Methodology (Upgraded)
+\begin{frame}{Ensemble Learning: Predictive Intelligence (7-Model Suite)}
+  WealthOS uses a robust **Ensemble of 7 Models** to forecast price movements with high precision.
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Statistical Models}
+        \begin{itemize}
+          \item \textbf{ARIMA}: Captures linear trends.
+          \item \textbf{Holt-Winters}: Captures seasonality.
+          \item \textbf{Linear Regression}: Baseline trend.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Machine Learning}
+        \begin{itemize}
+          \item \textbf{Random Forest}: Non-linear patterns.
+          \item \textbf{XGBoost}: Gradient-boosted trees.
+          \item \textbf{SVR}: Support Vector Regression.
+          \item \textbf{KNN}: Neighborhood-based patterns.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 17. The Consensus Engine & Outlier Penalty
+\begin{frame}{The Consensus Engine: Penalizing Divergence}
+  To ensure institutional-grade stability, WealthOS employs a **Consensus Penalty Layer**.
+  \begin{itemize}
+    \item \textbf{The Median Baseline}: The system first identifies the "Consensus Median" of all 7 predictions.
+    \item \textbf{The 2.5\% Penalty}: Any model that deviates more than **2.5\%** from the median is flagged as an "Outlier."
+    \item \textbf{Automatic Discarding}: Outlier models are **penalized and discarded** from the final calculation.
+    \item \textbf{Reliability}: This prevents a single "hallucinating" or poorly-fitted model from triggering a risky rebalancing action.
+  \end{itemize}
+\end{frame}
+
+\section{Blockchain Integration}
+% 18. Proof of Stake Fundamentals
+\begin{frame}{Blockchain Core: Proof of Stake (The Security Layer)}
+  \begin{itemize}
+    \item \textbf{Proof of Stake (PoS)}: The mechanism that secures the Ethereum network. Instead of miners using electricity, **Validators** stake capital to verify transactions.
+    \item \textbf{Validation as Service}: WealthOS treats staking rewards as the "Risk-Free Rate" of the decentralized economy.
+    \item \textbf{Immutability}: Once a transaction is settled, it cannot be reversed, ensuring the finality of our wealth management decisions.
+  \end{itemize}
+\end{frame}
+
+% 19. The Health Factor Audit
+\begin{frame}{The Health Factor: Real-Time Safety Audit}
+  \begin{itemize}
+    \item \textbf{Liquidation Prevention}: The most critical on-chain safety check.
+    \item \textbf{The Formula}: $Health Factor = \frac{\text{Collateral Value} \times \text{Liquidation Threshold}}{\text{Total Borrowed Value}}$
+    \item \textbf{WealthOS Audit}: Our agents perform this check via Web3.py. If HF drops towards 1.0, the AI triggers an emergency debt repayment.
+  \end{itemize}
+\end{frame}
+
+% 20. Gas-Aware Economic Viability
+\begin{frame}{Economic Intelligence: Gas-Aware Execution}
+  \begin{itemize}
+    \item \textbf{Gas Auctions}: On-chain transactions require "Fuel" (Gas). During high activity, gas prices spike.
+    \item \textbf{Cost-Benefit Audit}: The AI calculates if the profit from a rebalance exceeds the cost of gas.
+    \item \textbf{Example}: Moving $500 to gain 2\% extra yield is rejected if the gas fee is $20 (4\% of the capital).
+  \end{itemize}
+\end{frame}
+
+\section{System Workflow}
+% 21. Multi-Agent Orchestration
+\begin{frame}{The Brain: Multi-Agent Orchestration}
+  WealthOS uses **LangGraph** to manage a stateful workflow between agents.
+  \centering
+  \begin{tikzpicture}[node distance=2.5cm, auto]
+    \node (disc) [wealthbox] {1. Discovery};
+    \node (plan) [wealthbox, right of=disc, xshift=1cm] {2. Planning};
+    \node (audit) [wealthbox, right of=plan, xshift=1cm] {3. Audit};
+    \node (exec) [wealthbox, right of=audit, xshift=1cm] {4. Execution};
+    \path [wealtharrow] (disc) -- (plan);
+    \path [wealtharrow] (plan) -- (audit);
+    \path [wealtharrow] (audit) -- (exec);
+  \end{tikzpicture}
+  \vfill
+  \begin{itemize}
+    \item \textbf{Strategist}: Designs the plan based on user goals and ML consensus.
+    \item \textbf{Risk Guard}: The "CFO" agent that audits slippage and safety.
+    \item \textbf{Yield Executor}: Prepares hex-encoded payloads for smart contracts.
+  \end{itemize}
+\end{frame}
+
+% 22. The Dashboard
+\begin{frame}{User Experience: WealthOS Dashboard}
+  \begin{itemize}
+    \item \textbf{Professional Interface}: Clean, dark-themed UI focused on data and transparency.
+    \item \textbf{Full Transparency}: Users can see the exact "Thinking" and reasoning of every AI agent.
+    \item \textbf{Export Capabilities}: Download professional **PDF Strategy Reviews** and **JSON Data** for external audits.
+  \end{itemize}
+\end{frame}
+
+\section{Conclusion}
+% 23. Future Vision
+\begin{frame}{Roadmap: The Vision for Autonomous Finance}
+  \begin{itemize}
+    \item \textbf{Multi-Chain Support}: Expanding to Solana, Arbitrum, and Optimism for cross-chain yield arbitrage.
+    \item \textbf{Insurance Integration}: Automatically hedging smart contract risk using protocols like Nexus Mutual.
+    \item \textbf{Advanced Models}: Moving towards Transformer-based time series models for even higher predictive accuracy.
+  \end{itemize}
+\end{frame}
+
+% 24. Final Conclusion
+\begin{frame}{Conclusion: Making Finance Fair and Accessible}
+  \begin{itemize}
+    \item \textbf{Decentralized}: No middlemen, total user ownership of assets.
+    \item \textbf{Autonomous}: 24/7 intelligent management that never sleeps.
+    \item \textbf{Scalable}: Bringing institutional-grade quantitative strategy to the average investor.
+  \end{itemize}
+  \vfill
+  \centering
+  \Large \textbf{Thank You! Questions?}
+\end{frame}
+
+\end{document}

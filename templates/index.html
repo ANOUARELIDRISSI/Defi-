@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DefiLens | Autonomous DeFi Intelligence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; }
+        .accent-gradient { background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%); }
+        .loader { border: 3px solid #1e293b; border-top: 3px solid #38bdf8; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Custom Prose Styling for Markdown */
+        .prose-wealth { color: #cbd5e1; max-width: 100%; }
+        .prose-wealth h1, .prose-wealth h2, .prose-wealth h3 { color: #f8fafc; margin-top: 1.5rem; margin-bottom: 0.75rem; font-weight: 700; }
+        .prose-wealth h3 { font-size: 1.125rem; }
+        .prose-wealth p { margin-bottom: 1rem; line-height: 1.6; }
+        .prose-wealth ul, .prose-wealth ol { margin-bottom: 1rem; padding-left: 1.5rem; }
+        .prose-wealth li { margin-bottom: 0.5rem; list-style-type: disc; }
+        .prose-wealth table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.875rem; background: rgba(15, 23, 42, 0.4); border-radius: 0.5rem; overflow: hidden; }
+        .prose-wealth th { background: rgba(56, 189, 248, 0.1); color: #38bdf8; text-align: left; padding: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .prose-wealth td { padding: 0.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .prose-wealth strong { color: #f8fafc; font-weight: 600; }
+        .prose-wealth hr { border: 0; border-top: 1px solid rgba(255, 255, 255, 0.1); margin: 2rem 0; }
+        .prose-wealth code { background: rgba(30, 41, 59, 0.8); padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-family: monospace; font-size: 0.875rem; color: #38bdf8; }
+        .prose-wealth pre { background: rgba(15, 23, 42, 0.6); padding: 1rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .prose-wealth pre code { background: transparent; padding: 0; color: #cbd5e1; }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-12">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 accent-gradient rounded-lg">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tight">Wealth<span class="text-sky-400">OS</span></h1>
+            </div>
+            <div id="connection-status" class="flex items-center space-x-2 text-sm text-slate-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Self-Driving Mode: Active</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Sidebar -->
+            <aside class="lg:col-span-3 space-y-6">
+                <div class="glass-card p-6">
+                    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Set Financial Goal</h2>
+                    <div class="space-y-2">
+                        <button onclick="runAnalysis('Maximize Yield')" class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-slate-700/50 transition-colors group border border-emerald-500/20">
+                            <span class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                                <span>Maximize Yield</span>
+                            </span>
+                        </button>
+                        <button onclick="runAnalysis('Protect Capital')" class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-slate-700/50 transition-colors group border border-sky-500/20">
+                            <span class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                <span>Protect Capital</span>
+                            </span>
+                        </button>
+                        <button onclick="runAnalysis('Aggressive Growth')" class="w-full flex items-center justify-between p-3 rounded-lg hover:bg-slate-700/50 transition-colors group border border-rose-500/20">
+                            <span class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path></svg>
+                                <span>Aggressive Growth</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6">
+                    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">On-Chain Portfolio</h2>
+                    <div id="portfolio-list" class="space-y-4">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-400">ETH Balance</span>
+                            <span id="port-eth" class="font-bold">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-400">Aave Collateral</span>
+                            <span id="port-aave" class="font-bold">0.00 ETH</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-400">Health Factor</span>
+                            <span id="port-health" class="text-emerald-400 font-bold">--</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-700">
+                        <a id="explorer-link" href="https://etherscan.io/address/0x000000000000000000000000000000000000dEaD" target="_blank" class="flex items-center justify-center space-x-2 text-xs text-sky-400 hover:text-sky-300 transition-colors">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            <span>View on Block Explorer</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6">
+                    <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">Live Yield Discovery</h2>
+                    <div id="yield-discovery" class="space-y-3 text-xs">
+                        <div class="text-slate-500 italic">No discovery data yet.</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="lg:col-span-9 space-y-8">
+                <!-- Welcome/Initial State -->
+                <div id="initial-state" class="glass-card p-12 text-center">
+                    <div class="w-20 h-20 mx-auto mb-6 accent-gradient rounded-2xl flex items-center justify-center shadow-2xl shadow-sky-500/40">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">Self-Driving Decentralized Finance</h2>
+                    <p class="text-slate-400 max-w-md mx-auto">Our AI agents scan protocols (Aave, Uniswap, Lido) to autonomously manage your wealth on-chain.</p>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="hidden glass-card p-12 text-center">
+                    <div class="loader mx-auto mb-6"></div>
+                    <h2 class="text-xl font-bold mb-2" id="loading-title">Scanning Protocols...</h2>
+                    <p class="text-slate-400" id="loading-desc">AI Agents are evaluating multi-chain yield opportunities.</p>
+                </div>
+
+                <!-- Results Dashboard -->
+                <div id="results-dashboard" class="hidden space-y-8">
+                    <!-- Top Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="glass-card p-6">
+                            <p class="text-sm text-slate-400 mb-1">Projected Annual Yield</p>
+                            <h3 id="res-apy" class="text-2xl font-bold text-emerald-400">0.00%</h3>
+                            <p class="text-xs text-slate-500 mt-1">Based on Strategist Plan</p>
+                        </div>
+                        <div class="glass-card p-6 border-l-4 border-sky-500">
+                            <p class="text-sm text-slate-400 mb-1">Portfolio Health</p>
+                            <h3 id="res-health" class="text-2xl font-bold">EXCELLENT</h3>
+                            <p id="res-regime" class="text-xs mt-1 text-sky-400 font-medium">STABLE GROWTH</p>
+                        </div>
+                        <div class="glass-card p-6">
+                            <p class="text-sm text-slate-400 mb-1">Gas Efficiency</p>
+                            <h3 id="res-gas" class="text-2xl font-bold">OPTIMAL</h3>
+                            <p id="res-gas-val" class="text-xs mt-1 text-slate-400">20 Gwei</p>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Strategist Plan -->
+                        <div class="glass-card p-6">
+                            <div class="flex items-center space-x-2 mb-4">
+                                <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                                <h2 class="text-lg font-semibold">Portfolio Strategist</h2>
+                            </div>
+                            <div id="res-plan" class="prose-wealth h-64 overflow-y-auto pr-2 custom-scrollbar">
+                                Planning...
+                            </div>
+                        </div>
+
+                        <!-- Risk Guard -->
+                        <div class="glass-card p-6">
+                            <div class="flex items-center space-x-2 mb-4">
+                                <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                <h2 class="text-lg font-semibold">Risk Guard</h2>
+                            </div>
+                            <div id="res-risk" class="prose-wealth h-64 overflow-y-auto pr-2 custom-scrollbar">
+                                Evaluating...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ML Ensemble Analysis Details -->
+                    <div class="glass-card p-6 border-l-4 border-amber-500">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z"></path></svg>
+                                <h2 class="text-lg font-semibold">Consensus ML Ensemble Analysis</h2>
+                            </div>
+                            <span id="ml-consensus-strength" class="px-3 py-1 bg-amber-500/10 text-amber-400 text-xs font-bold rounded-full border border-amber-500/20">--</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="space-y-1">
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">7-Model Forecast</p>
+                                <p id="ml-forecast" class="text-xl font-bold text-white">$0.00</p>
+                                <p id="ml-trend" class="text-xs font-medium text-emerald-400 uppercase tracking-widest">--</p>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Expected Move</p>
+                                <p id="ml-change" class="text-xl font-bold text-white">0.00%</p>
+                                <p class="text-xs text-slate-500 italic">24h Projection</p>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-xs text-slate-500 uppercase font-bold tracking-wider">Reliability Score</p>
+                                <div class="flex items-center space-x-2">
+                                    <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="ml-reliability-bar" class="h-full bg-amber-500" style="width: 0%"></div>
+                                    </div>
+                                    <span id="ml-reliability-pct" class="text-xs font-bold text-slate-400">0%</span>
+                                </div>
+                                <p class="text-[10px] text-slate-600">Based on outlier detection and consensus density.</p>
+                            </div>
+                        </div>
+
+                        <div id="ml-penalized-container" class="mt-6 hidden">
+                            <div class="p-3 bg-rose-500/5 border border-rose-500/20 rounded-lg flex items-start space-x-3">
+                                <svg class="w-5 h-5 text-rose-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                <div>
+                                    <p class="text-xs font-bold text-rose-400 uppercase tracking-wider">Outlier Penalty Applied</p>
+                                    <p class="text-xs text-slate-400 mt-1">The following models deviated >2.5% from the median and were excluded from final calculation: <span id="ml-penalized-list" class="text-rose-300 font-mono"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Execution Details -->
+                    <div id="execution-section" class="glass-card p-6 border-t-4 border-emerald-500">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-2">
+                                <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                <h2 class="text-lg font-semibold text-emerald-400">Autonomous Execution Steps</h2>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button onclick="downloadReport('json')" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-xs rounded border border-slate-600 transition-colors flex items-center space-x-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                    <span>JSON</span>
+                                </button>
+                                <button onclick="downloadReport('pdf')" class="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-xs rounded transition-colors flex items-center space-x-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                    <span>PDF Report</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="res-execution" class="prose-wealth font-mono bg-slate-900/50 p-4 rounded-lg h-48 overflow-y-auto custom-scrollbar">
+                            Execution details will appear here...
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        async function runAnalysis(goal) {
+            // UI State transitions
+            document.getElementById('initial-state').classList.add('hidden');
+            document.getElementById('results-dashboard').classList.add('hidden');
+            document.getElementById('loading-state').classList.remove('hidden');
+
+            try {
+                const response = await fetch('/api/run', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ goal: goal })
+                });
+                
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    displayResults(result.data);
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                alert('Connection error.');
+            } finally {
+                document.getElementById('loading-state').classList.add('hidden');
+            }
+        }
+
+        function displayResults(data) {
+            document.getElementById('results-dashboard').classList.remove('hidden');
+            
+            // Update Portfolio
+            const portfolio = data.current_portfolio;
+            document.getElementById('port-eth').innerText = `${portfolio.wallet.eth_balance.toFixed(4)} ETH`;
+            document.getElementById('port-aave').innerText = `${portfolio.protocols.Aave.deposited_collateral.toFixed(2)} ETH`;
+            const hf = portfolio.protocols.Aave.health_factor;
+            document.getElementById('port-health').innerText = hf.toFixed(2);
+            document.getElementById('port-health').className = hf > 1.5 ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold';
+            
+            // Update Explorer Link
+            const explorerLink = document.getElementById('explorer-link');
+            explorerLink.href = `https://etherscan.io/address/${portfolio.wallet.address}`;
+
+            // Update stats
+            document.getElementById('res-gas-val').innerText = `${data.gas_price} Gwei`;
+            
+            // Update ML Analysis
+            const ml = data.ml_analysis.ml_prediction;
+            document.getElementById('ml-forecast').innerText = `$${ml.predicted_price.toLocaleString()}`;
+            document.getElementById('ml-change').innerText = `${ml.change_pct > 0 ? '+' : ''}${ml.change_pct}%`;
+            document.getElementById('ml-change').className = ml.change_pct > 0 ? 'text-xl font-bold text-emerald-400' : 'text-xl font-bold text-rose-400';
+            document.getElementById('ml-trend').innerText = ml.trend;
+            document.getElementById('ml-trend').className = ml.trend === 'BULLISH' ? 'text-xs font-medium text-emerald-400 uppercase tracking-widest' : 'text-xs font-medium text-rose-400 uppercase tracking-widest';
+            document.getElementById('ml-consensus-strength').innerText = ml.consensus_strength;
+            
+            // Reliability calculation
+            const agreement = parseInt(ml.consensus_strength.split('/')[0]);
+            const total = parseInt(ml.consensus_strength.split('/')[1]);
+            const reliability = Math.round((agreement / total) * 100);
+            document.getElementById('ml-reliability-pct').innerText = `${reliability}%`;
+            document.getElementById('ml-reliability-bar').style.width = `${reliability}%`;
+            
+            // Penalized Models
+            const penalizedContainer = document.getElementById('ml-penalized-container');
+            const penalizedList = document.getElementById('ml-penalized-list');
+            if (ml.penalized_models && ml.penalized_models.length > 0) {
+                penalizedContainer.classList.remove('hidden');
+                penalizedList.innerText = ml.penalized_models.join(', ');
+            } else {
+                penalizedContainer.classList.add('hidden');
+            }
+
+            // Discovery Sidebar
+            const discoveryEl = document.getElementById('yield-discovery');
+            discoveryEl.innerHTML = '';
+            data.opportunities.slice(0, 5).forEach(opp => {
+                const div = document.createElement('div');
+                div.className = 'p-2 bg-slate-800/50 rounded flex justify-between items-center';
+                div.innerHTML = `
+                    <span>${opp.asset.toUpperCase()} / ${opp.protocol.split('_')[0]}</span>
+                    <span class="text-emerald-400 font-bold">${opp.apy}% APY</span>
+                `;
+                discoveryEl.appendChild(div);
+            });
+
+            // Regime
+            const topOpp = data.opportunities[0];
+            document.getElementById('res-regime').innerText = topOpp.regime.replace('_', ' ');
+            document.getElementById('res-apy').innerText = `${topOpp.apy}%`;
+
+            // Render Markdown for Text Areas
+            document.getElementById('res-plan').innerHTML = marked.parse(data.strategy_plan);
+            document.getElementById('res-risk').innerHTML = marked.parse(data.risk_verification);
+            document.getElementById('res-execution').innerHTML = marked.parse(data.execution_steps);
+        }
+
+        async function downloadReport(format) {
+            window.location.href = `/api/download/${format}`;
+        }
+
+        // Check health on load
+        fetch('/api/health').then(r => r.json()).then(d => {
+            const statusDot = document.querySelector('#connection-status span');
+            if (d.status === 'healthy') {
+                statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+            } else {
+                statusDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                document.querySelector('#connection-status span:last-child').innerText = 'Node Offline';
+            }
+        });
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</body>
+</html>

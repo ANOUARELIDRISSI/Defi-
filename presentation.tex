@@ -1,0 +1,170 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+
+% Custom Colors
+\definecolor{wealthblue}{RGB}{56, 189, 248}
+\definecolor{wealthslate}{RGB}{30, 41, 59}
+
+\setbeamercolor{palette primary}{bg=wealthslate,fg=white}
+\setbeamercolor{palette secondary}{bg=wealthslate,fg=white}
+\setbeamercolor{palette tertiary}{bg=wealthblue,fg=white}
+\setbeamercolor{titlelike}{parent=palette tertiary}
+
+\title[WealthOS: Self-Driving DeFi]{WealthOS: The Self-Driving Decentralized Wealth Fund}
+\subtitle{Autonomous AI Agents for On-Chain Wealth Management}
+\author[AlaaEddine Hazili]{AlaaEddine Hazili}
+\institute[WealthOS]{Supervised by: Ms M.Ayache}
+\date{April 2026}
+
+\begin{document}
+
+% Title Slide
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Table of Contents
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% 1. The Problem
+\section{The Problem}
+\begin{frame}{The Problem: DeFi is Broken for Humans}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item \textbf{Extreme Complexity}: Navigating Aave, Uniswap, and Lido requires technical mastery.
+        \item \textbf{Liquidation Risk}: Users lose capital because they can't monitor positions 24/7.
+        \item \textbf{Information Overload}: Thousands of protocols make it impossible to find the best yield.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{alertblock}{The Gap}
+        Sophisticated bots capture all the value while "normal" users are left out of the highest risk-adjusted yields.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 2. The Solution
+\section{The Solution}
+\begin{frame}{The Solution: WealthOS}
+  \begin{itemize}
+    \item \textbf{Autonomous Management}: Replaces manual trading with a "Self-Driving" experience.
+    \item \textbf{AI Agent Orchestration}: A team of specialized agents (Strategist, Guard, Executor) working in sync.
+    \item \textbf{Quant-Backed Intelligence}: Every decision is mathematically validated by a Quantitative Engine.
+  \end{itemize}
+  \vfill
+  \centering
+  \begin{tikzpicture}[node distance=2cm]
+    \tikzstyle{startstop} = [rectangle, rounded corners, minimum width=2.5cm, minimum height=1cm,text centered, draw=black, fill=wealthblue!30]
+    \node (in) [startstop] {User Goal};
+    \node (ai) [startstop, right of=in, xshift=2cm] {AI Agents};
+    \node (bc) [startstop, right of=ai, xshift=2cm] {Blockchain};
+    \draw [arrow, thick] (in) -- (ai);
+    \draw [arrow, thick] (ai) -- (bc);
+  \end{tikzpicture}
+\end{frame}
+
+% 3. System Architecture
+\section{System Architecture}
+\begin{frame}{System Architecture Overview}
+  \centering
+  \begin{tikzpicture}[node distance=1.5cm]
+    \tikzstyle{process} = [rectangle, minimum width=2.5cm, minimum height=0.8cm, text centered, draw=black, fill=wealthslate!10]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+    
+    \node (disc) [process] {1. Discovery};
+    \node (plan) [process, right of=disc, xshift=2cm] {2. Planning};
+    \node (audit) [process, right of=plan, xshift=2cm] {3. Audit};
+    \node (exec) [process, right of=audit, xshift=2cm] {4. Execution};
+    
+    \draw [arrow] (disc) -- (plan);
+    \draw [arrow] (plan) -- (audit);
+    \draw [arrow] (audit) -- (exec);
+    
+    \node [below of=disc, text width=2.5cm, font=\scriptsize] {Quant Engine scans multi-asset yields};
+    \node [below of=plan, text width=2.5cm, font=\scriptsize] {Strategist Agent designs the plan};
+    \node [below of=audit, text width=2.5cm, font=\scriptsize] {Risk Guard verifies security};
+    \node [below of=exec, text width=2.5cm, font=\scriptsize] {Yield Executor generates Tx};
+  \end{tikzpicture}
+\end{frame}
+
+% 4. Blockchain Integration
+\section{Blockchain Integration}
+\begin{frame}{Core Blockchain Concepts Used}
+  \begin{description}
+    \item[Proof of Stake (PoS)] Consensus mechanism where validators stake ETH. WealthOS interacts with \textbf{Lido} for network rewards.
+    \item[AMM (Uniswap)] Automated Market Makers where liquidity providers earn fees. We treat this as "Economic Mining."
+    \item[Health Factor (Aave)] A safety metric for lending. HF = Collateral / Debt. WealthOS prevents HF < 1.0 (Liquidation).
+    \item[ABI (Application Binary Interface)] The standard way to interact with smart contracts. We use it for transaction encoding.
+    \item[Gas] The fee paid for computation on-chain. Our agents are \textbf{Gas-Aware} to ensure profitability.
+  \end{description}
+\end{frame}
+
+\begin{frame}{On-Chain Intelligence Flow}
+  \centering
+  \begin{tikzpicture}[node distance=2.5cm]
+    \tikzstyle{box} = [rectangle, minimum width=3cm, minimum height=1.2cm, text centered, draw=wealthslate, fill=wealthblue!10]
+    \tikzstyle{arrow} = [thick,->,>=stealth]
+    
+    \node (audit) [box] {On-Chain Audit \\ (Web3.py)};
+    \node (regime) [box, right of=audit, xshift=1.5cm] {Regime Detection \\ (ML Engine)};
+    \node (yield) [box, right of=regime, xshift=1.5cm] {Yield Harvesting \\ (Protocol Connectors)};
+    
+    \draw [arrow] (audit) -- (regime);
+    \draw [arrow] (regime) -- (yield);
+    
+    \node [below of=audit, text width=3cm, font=\tiny] {Fetches Aave HF, Lido stETH, Wallet Balances};
+    \node [below of=regime, text width=3cm, font=\tiny] {Detects Bullish/Bearish based on On-Chain Volatility};
+    \node [below of=yield, text width=3cm, font=\tiny] {Executes SWAP/DEPOSIT/STAKE transactions};
+  \end{tikzpicture}
+\end{frame}
+
+% 5. Key Terms Defined
+\section{Definitions}
+\begin{frame}{Key Terms Explained}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Slippage}
+        The difference between the expected price of a trade and the price at which the trade is executed.
+      \end{block}
+      \begin{block}{Smart Contract}
+        Self-executing code stored on the blockchain that runs when predefined conditions are met.
+      \end{block}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Liquidity Depth}
+        The amount of assets available in a protocol to facilitate trading without significant price changes.
+      \end{block}
+      \begin{block}{Mempool}
+        The "waiting room" for blockchain transactions before they are confirmed by a validator.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 6. Conclusion
+\section{Conclusion}
+\begin{frame}{WealthOS: The Future of Finance}
+  \begin{itemize}
+    \item \textbf{Decentralized}: No middlemen, full user ownership.
+    \item \textbf{Intelligent}: AI agents that reason and adapt in real-time.
+    \item \textbf{Secure}: Multi-layer risk audits and gas-aware execution.
+  \end{itemize}
+  \vfill
+  \centering
+  \Large \textbf{Thank You! Questions?}
+\end{frame}
+
+\end{document}
