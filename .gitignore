@@ -32,7 +32,7 @@ ENV/
 
 # WealthOS specific (excluding .env as requested)
 defi_agent.db
-presentation/*.pdf
+
 presentation/*.aux
 presentation/*.log
 presentation/*.nav
@@ -40,3 +40,6 @@ presentation/*.out
 presentation/*.snm
 presentation/*.toc
 presentation/*.synctex.gz
+
+
+agent.md
